@@ -1,0 +1,14 @@
+﻿{
+  "UseMySql": false,
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=shopxs.db",
+    "SqliteConnection": "Data Source=shopxs.db"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
