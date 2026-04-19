@@ -196,4 +196,28 @@ public class ProductService : IProductService
             .Where(p => p.IsActive && !p.IsApproved)
             .CountAsync();
     }
+
+    public async Task AddReviewAsync(Review review)
+    {
+        var nextId = (await _context.Reviews.MaxAsync(r => (int?)r.Id) ?? 0) + 1;
+        review.Id = nextId;
+
+        _context.Reviews.Add(review);
+        await _context.SaveChangesAsync();
+        
+        // Update product rating after the review is safely in DB
+        var product = await _context.Products
+            .Include(p => p.Reviews)
+            .FirstOrDefaultAsync(p => p.Id == review.ProductId);
+            
+        if (product != null)
+        {
+            product.ReviewCount = product.Reviews.Count;
+            if (product.ReviewCount > 0)
+            {
+                product.AverageRating = (decimal)product.Reviews.Average(r => r.Rating);
+            }
+            await _context.SaveChangesAsync();
+        }
+    }
 }

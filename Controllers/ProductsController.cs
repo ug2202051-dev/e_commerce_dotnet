@@ -51,14 +51,58 @@ public class ProductsController : Controller
 
         var relatedProducts = await _productService.GetProductsByCategoryAsync(product.CategoryId);
 
+        var canReview = false;
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (!string.IsNullOrEmpty(userId))
+            {
+                // Simple logic: if logged in, can review. (Could be expanded to check if they bought it)
+                canReview = !product.Reviews.Any(r => r.UserId == userId);
+            }
+        }
+
         var viewModel = new ProductDetailViewModel
         {
             Product = product,
-            Reviews = product.Reviews.ToList(),
-            RelatedProducts = relatedProducts.Where(p => p.Id != id).Take(4).ToList()
+            Reviews = product.Reviews.OrderByDescending(r => r.CreatedAt).ToList(),
+            RelatedProducts = relatedProducts.Where(p => p.Id != id).Take(4).ToList(),
+            CanReview = canReview
         };
 
         return View(viewModel);
+    }
+
+    [HttpPost]
+    [Microsoft.AspNetCore.Authorization.Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddReview(int productId, int rating, string title, string comment)
+    {
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Challenge();
+        }
+
+        var product = await _productService.GetProductByIdAsync(productId);
+        if (product == null)
+        {
+            return NotFound();
+        }
+
+        await _productService.AddReviewAsync(new ShopXS.Models.Entities.Review
+        {
+            ProductId = productId,
+            UserId = userId,
+            Rating = rating,
+            Title = title,
+            Comment = comment,
+            CreatedAt = DateTime.UtcNow,
+            IsApproved = true
+        });
+
+        TempData["SuccessMessage"] = "Thank you for your review!";
+        return RedirectToAction(nameof(Details), new { id = productId });
     }
 
     public async Task<IActionResult> Category(int id)

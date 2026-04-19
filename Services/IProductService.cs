@@ -18,4 +18,5 @@ public interface IProductService
     Task DeleteProductAsync(int id);
     Task<bool> ApproveProductAsync(int id);
     Task<int> GetPendingApprovalCountAsync();
+    Task AddReviewAsync(Review review);
 }

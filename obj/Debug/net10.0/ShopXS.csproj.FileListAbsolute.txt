@@ -212,3 +212,4 @@ D:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-featur
 D:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\obj\Debug\net10.0\ShopXS.pdb
 D:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\obj\Debug\net10.0\ShopXS.genruntimeconfig.cache
 D:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\obj\Debug\net10.0\ref\ShopXS.dll
+d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\obj\Debug\net10.0\ShopXS.sourcelink.json

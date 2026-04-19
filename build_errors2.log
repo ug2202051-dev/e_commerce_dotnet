@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\Services\ProductService.cs(215,41): error CS0266: Cannot implicitly convert type 'double' to 'decimal'. An explicit conversion exists (are you missing a cast?) [d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\ShopXS.csproj]
+d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\Views\Products\Details.cshtml(172,31): warning CS8602: Dereference of a possibly null reference. [d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\ShopXS.csproj]
+
+Build FAILED.
+
+d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\Views\Products\Details.cshtml(172,31): warning CS8602: Dereference of a possibly null reference. [d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\ShopXS.csproj]
+d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\Services\ProductService.cs(215,41): error CS0266: Cannot implicitly convert type 'double' to 'decimal'. An explicit conversion exists (are you missing a cast?) [d:\SYSTEM PROJECT\project_sha\ChessStudio-copilot-add-user-authentication-feature\ShopXS\ShopXS.csproj]
+    1 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.23

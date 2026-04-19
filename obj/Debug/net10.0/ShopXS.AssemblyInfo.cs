@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopXS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b741f44513695e58d6bb4895ad0a462323b94e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopXS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopXS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
